@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Itaca | O Banco do Mar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login -->
+        <section id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>ITACA</h1>
+                    <p>BANCO DO MAR</p>
+                </div>
+                <div class="login-box">
+                    <h2>Bem-vindo a bordo</h2>
+                    <input type="text" id="username" placeholder="Digite seu nome completo" autocomplete="off">
+                    <input type="text" id="user-cpf" placeholder="Digite seu CPF (apenas números)" autocomplete="off">
+                    <button id="login-btn">Entrar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard-screen" class="screen">
+            <header>
+                <div class="user-info">
+                    <div class="avatar">⚓</div>
+                    <div>
+                        <span class="greeting">Olá,</span>
+                        <span id="display-name" class="name">Usuário</span>
+                    </div>
+                </div>
+                <button id="logout-btn">Sair</button>
+            </header>
+
+            <main>
+                <div class="balance-card">
+                    <p>Saldo disponível</p>
+                    <h2 id="balance">R$ 0,00</h2>
+                    <div class="card-wave-bg"></div>
+                </div>
+
+                <div class="actions">
+                    <button class="action-btn" id="transfer-open-btn">
+                        <span class="icon">💸</span>
+                        Transferir
+                    </button>
+                    <button class="action-btn" id="credit-open-btn">
+                        <span class="icon">🤝</span>
+                        Crédito
+                    </button>
+                    <button class="action-btn" id="academy-open-btn">
+                        <span class="icon">🎓</span>
+                        Academia
+                    </button>
+                    <button class="action-btn" id="family-open-btn">
+                        <span class="icon">👨‍👩‍👧</span>
+                        Família
+                    </button>
+                    <button class="action-btn" id="focus-open-btn">
+                        <span class="icon">🎯</span>
+                        Foco
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-card" id="credit-info-card">
+                        <h3>Crédito Solidário</h3>
+                        <p>Microcrédito para seu futuro acadêmico.</p>
+                        <button class="learn-more">Ver detalhes</button>
+                    </div>
+                    <div class="info-card" id="academy-info-card">
+                        <h3>Cashback Educativo</h3>
+                        <p>Transforme seus gastos em conhecimento.</p>
+                        <button class="learn-more">Acessar Academia</button>
+                    </div>
+                </div>
+
+                <div class="history">
+                    <h3>Atividade Recente</h3>
+                    <div id="transaction-list">
+                        <!-- Transações entram aqui -->
+                        <p class="empty-msg">Nenhuma atividade ainda.</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Modal de Transferência -->
+            <div id="transfer-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Transferência Pix</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="dest-name" placeholder="Nome do destinatário">
+                        <input type="number" id="transfer-amount" placeholder="Valor R$">
+                        <button id="confirm-transfer-btn">Confirmar Envio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Crédito -->
+            <div id="credit-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Crédito Solidário Ítaca</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body scrollable">
+                        <p>Microcrédito humanizado para jovens estudantes e pequenos empreendedores.</p>
+                        <ul class="modal-list">
+                            <li>Juros reduzidos</li>
+                            <li>Apoio para materiais, notebooks e cursos</li>
+                            <li>Análise baseada em objetivos acadêmicos</li>
+                        </ul>
+                        <button class="confirm-btn">Solicitar Análise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Academia -->
+            <div id="academy-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Academia Financeira</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body scrollable">
+                        <div class="cashback-badge">Seu Cashback: <strong id="cashback-value">R$ 0,00</strong></div>
+                        <p>Converta seu cashback em educação:</p>
+                        <div class="academy-grid">
+                            <div class="course-item">
+                                <span>📚 Cursinhos</span>
+                                <button class="mini-btn" id="redeem-cursinho">Resgatar</button>
+                            </div>
+                            <div class="course-item">
+                                <span>📝 Vestibulares</span>
+                                <button class="mini-btn" id="open-vestibular-btn">Resgatar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Conta Família -->
+            <div id="family-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Conta Família Ítaca</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body scrollable">
+                        <p>Integração financeira entre pais e filhos.</p>
+                        <div class="family-actions">
+                            <button class="action-btn-small">💰 Enviar Mesada</button>
+                            <button class="action-btn-small">📈 Ver Metas</button>
+                        </div>
+                        <ul class="modal-list">
+                            <li>Acompanhamento de gastos acadêmicos</li>
+                            <li>Incentivo a hábitos de economia</li>
+                            <li>Educação financeira prática</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Modo Foco -->
+            <div id="focus-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Modo Foco 🌊</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="timer-display">25:00</div>
+                        <div class="focus-controls">
+                            <button id="start-focus" class="confirm-btn">Iniciar Mergulho (Estudo)</button>
+                        </div>
+                        <p class="focus-reward">Cumpra suas metas para ganhar Cashback adicional!</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal de Vestibular -->
+            <div id="vestibular-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Prêmio Vestibular Ítaca</h3>
+                        <button class="modal-close">×</button>
+                    </div>
+                    <div class="modal-body scrollable">
+                        <p>Envie seus documentos para resgatar seu prêmio de desempenho.</p>
+                        <div class="upload-section">
+                            <label>Foto do Documento (RG/CNH)</label>
+                            <input type="file" id="doc-photo" accept="image/*">
+                            
+                            <label>Foto do Comprovante de Nota</label>
+                            <input type="file" id="grade-photo" accept="image/*">
+                            
+                            <label>Informe sua Nota</label>
+                            <input type="number" id="vestibular-grade" placeholder="Ex: 850" min="0" max="1000">
+                        </div>
+                        <p class="focus-reward">Notas acima de 850 recebem R$ 50,00 de Cashback!</p>
+                        <button id="submit-vestibular" class="confirm-btn">Enviar para Análise</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
